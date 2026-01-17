@@ -1,0 +1,32 @@
+// Core module build.gradle - shared systems
+plugins {
+	id "java"
+}
+
+group = "com.aicivilization"
+archivesBaseName = "aicivilization-core"
+version = "0.1.0"
+
+repositories {
+	mavenCentral()
+}
+
+dependencies {
+	// No Minecraft/Framework dependencies - pure Java
+}
+
+java {
+	withSourcesJar()
+}
+
+jar {
+	manifest {
+		attributes([
+			"Specification-Title"     : "AI Civilization Core",
+			"Specification-Vendor"    : "AI Civilization Team",
+			"Implementation-Title"    : "AI Civilization Core",
+			"Implementation-Vendor"   : "AI Civilization Team",
+			"Implementation-Version"  : version
+		])
+	}
+}

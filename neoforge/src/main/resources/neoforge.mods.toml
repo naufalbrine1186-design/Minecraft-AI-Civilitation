@@ -1,0 +1,19 @@
+mods {
+	aicivilization {
+		modId = "aicivilization"
+		namespace = "aicivilization"
+		version = "${version}"
+		displayName = "AI Civilization"
+		description = '''
+A complex mod that adds autonomous AI villager civilizations with deity systems, 
+technology progression, and dynamic world events.
+		'''
+		logoFile = "assets/aicivilization/icon.png"
+		logoBlur = false
+		credits = "AI Civilization Team"
+		authors = "AI Civilization Contributors"
+		displayURL = "https://github.com/naufalbrine1186-design/Minecraft-AI-Civilitation"
+		updateJSONURL = ""
+		displayTest = "MATCH_VERSION"
+	}
+}

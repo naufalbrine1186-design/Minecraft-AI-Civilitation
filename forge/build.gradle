@@ -1,0 +1,82 @@
+// Forge build.gradle - supports MC 1.20.1 to 1.20.5
+plugins {
+	id 'net.minecraftforge.gradle' version '6.0.13'
+	id 'maven-publish'
+}
+
+group = project.maven_group
+archivesBaseName = project.archives_base_name
+version = project.mod_version
+
+minecraft {
+	mappings channel: 'official', version: project.minecraft_version
+	runs {
+		client {
+			workingDirectory project.file('run')
+			jvmArgs '-Xmx3G', '-XX:+AllowEnhancedClassLoading', '-XX:+IgnoreUnrecognizedVMOptions', '-XX:+UnlockDiagnosticVMOptions'
+			properties 'forge.logging.markers.com.aicivilization': 'SCAN'
+			properties 'forge.logging.level.com.aicivilization': 'debug'
+		}
+
+		server {
+			workingDirectory project.file('run')
+			jvmArgs '-Xmx3G', '-XX:+AllowEnhancedClassLoading', '-XX:+IgnoreUnrecognizedVMOptions', '-XX:+UnlockDiagnosticVMOptions'
+			properties 'forge.logging.markers.com.aicivilization': 'SCAN'
+			properties 'forge.logging.level.com.aicivilization': 'debug'
+		}
+
+		gameTestServer {
+			workingDirectory project.file('run')
+			jvmArgs '-Xmx3G', '-XX:+AllowEnhancedClassLoading', '-XX:+IgnoreUnrecognizedVMOptions', '-XX:+UnlockDiagnosticVMOptions'
+			properties 'forge.logging.markers.com.aicivilization': 'SCAN'
+			properties 'forge.logging.level.com.aicivilization': 'debug'
+			args '--scan', '--gameTest', 'server'
+		}
+
+		data {
+			workingDirectory project.file('run')
+			jvmArgs '-Xmx3G', '-XX:+AllowEnhancedClassLoading', '-XX:+IgnoreUnrecognizedVMOptions', '-XX:+UnlockDiagnosticVMOptions'
+			args '--mod', 'aicivilization', '--all', '--output', file('src/generated/resources/'), '--existing', file('src/main/resources/')
+		}
+	}
+}
+
+sourceSets.main.resources { srcDir 'src/generated/resources' }
+
+dependencies {
+	minecraft "net.minecraftforge:forge:${project.minecraft_version}-${project.forge_version}"
+	
+	// Use core systems
+	implementation project(":core")
+}
+
+jar {
+	archiveBaseName = "${project.archivesBaseName}-forge"
+	manifest {
+		attributes([
+			'Specification-Title'     : 'AI Civilization Forge',
+			'Specification-Vendor'    : 'AI Civilization Team',
+			'Implementation-Title'    : project.name,
+			'Implementation-Vendor'   : 'AI Civilization Team',
+			'Implementation-Version'  : '${version}',
+			'Implementation-Timestamp': new Date().format("yyyy-MM-dd'T'HH:mm:ssZ")
+		])
+	}
+}
+
+publishing {
+	publications {
+		mavenJava(MavenPublication) {
+			artifact jar
+		}
+	}
+	repositories {
+		maven {
+			url "file://${project.projectDir}/mcmodsrepo"
+		}
+	}
+}
+
+tasks.withType(JavaCompile).configureEach {
+	options.encoding = 'UTF-8'
+}

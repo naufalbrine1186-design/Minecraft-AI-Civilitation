@@ -1,0 +1,83 @@
+// NeoForge build.gradle - supports MC 1.20.1 to 1.20.5
+plugins {
+	id 'net.neoforged.gradle.userdev' version '7.0.26'
+	id 'maven-publish'
+}
+
+group = project.maven_group
+archivesBaseName = project.archives_base_name
+version = project.mod_version
+
+base {
+	archivesName = "${project.archivesBaseName}-neoforge"
+}
+
+println "Java Target Version: ${targetJavaVersion}"
+println "Java Source Version: ${sourceJavaVersion}"
+
+minecraft {
+	accessTransformers.file('src/main/resources/META-INF/accesstransformer.cfg')
+
+	runs {
+		client {
+			workingDirectory = project.file('run/client')
+			ideaModule = "${rootProject.name}.${project.name}.main"
+			sourceSet = sourceSets.main
+		}
+
+		server {
+			workingDirectory = project.file('run/server')
+			ideaModule = "${rootProject.name}.${project.name}.main"
+			sourceSet = sourceSets.main
+			args '--nogui'
+		}
+
+		gameTestServer {
+			workingDirectory = project.file('run/gametestserver')
+			ideaModule = "${rootProject.name}.${project.name}.main"
+			sourceSet = sourceSets.main
+			args '--nogui', '--gameTest'
+		}
+
+		data {
+			workingDirectory = project.file('run/data')
+			ideaModule = "${rootProject.name}.${project.name}.main"
+			args '--mod', 'aicivilization', '--all', '--output', file('src/generated/resources/'), '--existing', file('src/main/resources/')
+		}
+	}
+}
+
+sourceSets.main.resources { srcDir 'src/generated/resources' }
+
+dependencies {
+	minecraft "net.neoforged:forge:${project.minecraft_version}-${project.neoforge_version}"
+	
+	// Use core systems
+	implementation project(":core")
+}
+
+jar {
+	manifest {
+		attributes([
+			'Specification-Title'     : 'AI Civilization NeoForge',
+			'Specification-Vendor'    : 'AI Civilization Team',
+			'Implementation-Title'    : project.name,
+			'Implementation-Vendor'   : 'AI Civilization Team',
+			'Implementation-Version'  : '${version}',
+			'Implementation-Timestamp': new Date().format("yyyy-MM-dd'T'HH:mm:ssZ")
+		])
+	}
+}
+
+publishing {
+	publications {
+		mavenJava(MavenPublication) {
+			artifact jar
+		}
+	}
+	repositories {
+		maven {
+			url "file://${project.projectDir}/mcmodsrepo"
+		}
+	}
+}

@@ -1,0 +1,286 @@
+# AI Civilization Mod - Minecraft
+
+> *Turn yourself into a deity and watch civilizations evolve autonomously*
+
+A complex Minecraft Fabric mod that transforms the player into a god-like entity controlling AI-driven civilizations. Villagers possess intricate personality systems, make autonomous decisions, and develop their own societies - all while the player influences them through divine intervention.
+
+## 🎮 Core Concepts
+
+### Player as Deity
+- You are no longer a traditional player, but a supernatural force shaping civilization
+- Make divine interventions through miracles and commandments
+- Watch as villagers interpret your will and create their own cultures
+
+### Autonomous AI Villagers
+- Complex personality system (5 trait matrix)
+- Dynamic need system affecting behavior
+- Decision-making based on needs, traits, and memory
+- State machine with 9 different behavioral states
+
+### Dynamic Civilization
+- Settlements grow, expand, and interact
+- Technology trees spanning from Stone Age to Future
+- Multiple eras with unique mechanics
+- Population management and resource allocation
+
+## 📐 System Architecture - Phase 1: Foundation ✅ COMPLETED
+
+### 1.1 AI Villager Brain
+- ✓ Personality Matrix (5 traits: Aggressive, Innovative, Religious, Social, Ambitious)
+- ✓ Need System (5 needs: Hunger, Thirst, Safety, Social, Worship)
+- ✓ State Machine (9 states for different behaviors)
+- ✓ Decision Tree with dynamic priorities
+
+### 1.2 Memory System
+- ✓ Dual-layer memory (short-term 2h & long-term 24h)
+- ✓ Memory entries with importance weighting
+- ✓ Automatic expiration of old memories
+
+### 1.3 Civilization & Settlement
+- ✓ Settlement management system
+- ✓ Population tracking
+- ✓ Era progression (8 eras: Prehistoric to Future)
+- ✓ Technology discovery and diffusion
+- ✓ Resource management per settlement
+
+### 1.4 Religion & Deity System
+- ✓ Player-created deity with 10 domains
+- ✓ Follower count and religious fervor
+- ✓ Custom commandments (max 10)
+- ✓ Miracle system with cooldowns and faith costs
+- ✓ Religious schism system (breakaway groups)
+
+### 1.5 Technology Tree
+- ✓ 40+ technologies across 8 eras
+- ✓ Prerequisite dependencies
+- ✓ Era-based requirements
+- ✓ Resource costs and research time
+
+## 🏗️ Project Structure
+
+```
+src/main/java/com/aicivilization/
+├── villager/
+│   ├── trait/           # Personality system
+│   ├── need/            # Need system
+│   ├── memory/          # Memory management
+│   └── ai/              # Decision making
+├── civilization/        # Settlement & eras
+├── religion/            # Deity & belief system
+├── technology/          # Tech tree
+├── test/
+│   └── SystemTest.java  # Comprehensive tests
+└── AICivilizationMod.java
+```
+
+## 🎯 Key Systems
+
+### Personality Traits (0-100)
+- **AGGRESSIVE**: Combat and competition tendency
+- **INNOVATIVE**: Learning and experimentation ability  
+- **RELIGIOUS**: Devotion to deity
+- **SOCIAL**: Interaction with other villagers
+- **AMBITIOUS**: Drive for advancement
+
+### Villager Needs (with decay rates)
+- **HUNGER**: Priority 90, decay 2/hour
+- **THIRST**: Priority 85, decay 3/hour
+- **SAFETY**: Priority 80, situational
+- **SOCIAL**: Priority 70, decay 1/hour
+- **WORSHIP**: Priority 60, decay 0.5/hour
+
+### Behavioral States
+IDLE, EATING, DRINKING, WORKING, RESTING, SOCIALIZING, PRAYING, RESEARCHING, FLEEING
+
+### Technology Eras
+1. **Prehistoric** (Fire, Stone Tools)
+2. **Tribal** (Agriculture, Animals)
+3. **Classical** (Writing, Math, Architecture)
+4. **Medieval** (Metallurgy, Feudalism)
+5. **Renaissance** (Printing, Science)
+6. **Industrial** (Steam, Machines)
+7. **Modern** (Electricity, Chemistry)
+8. **Future** (Nuclear, Genetics)
+
+## 📋 Core Classes
+
+### Villager AI
+- `VillagerTrait` - Personality traits enum
+- `PersonalityMatrix` - Individual personality
+- `VillagerNeed` - Need types
+- `NeedSystem` - Need tracking
+- `VillagerState` - Behavioral states
+- `AIBrain` - Decision engine
+- `MemoryEntry<T>` - Memory with lifetime
+- `MemoryController` - Dual-layer memory
+
+### Civilization
+- `CivilizationEra` - Era enum
+- `Settlement` - Individual settlement
+- `CivilizationManager` - Global controller
+
+### Religion
+- `DeityDomain` - Domain types
+- `Deity` - Deity definition
+- `ReligionSystem` - Religion management
+- `MiracleAbility` - Miracle with cooldown
+- `ReligiousSchism` - Breakaway group
+
+### Technology
+- `Technology` - Individual tech
+- `TechnologyTree` - Tech tree manager
+
+## 🚀 Quick Start Examples
+
+### Create a Villager
+```java
+PersonalityMatrix personality = new PersonalityMatrix();
+AIBrain brain = new AIBrain(personality);
+brain.updateBehavior();
+VillagerState state = brain.getCurrentState();
+```
+
+### Create a Civilization
+```java
+CivilizationManager civManager = new CivilizationManager();
+Settlement village = civManager.createSettlement("Greenfield", 100, 64, 150);
+civManager.discoverTech("fire_mastery");
+civManager.discoverTech("agriculture");
+civManager.advanceGlobalEra();
+```
+
+### Create a Deity
+```java
+Deity myDeity = new Deity("Aethermoor", DeityDomain.NATURE);
+myDeity.setDescription("Goddess of growth and nature");
+myDeity.addCommandment("Protect the forests");
+
+ReligionSystem religion = new ReligionSystem(myDeity);
+religion.addFaith(100);
+if (religion.castMiracle("bless_crops")) {
+    System.out.println("Crops blessed!");
+}
+```
+
+### Use Technology Tree
+```java
+TechnologyTree techTree = new TechnologyTree();
+var agriculture = techTree.getTech("agriculture");
+var techs = techTree.getTechsByEra(CivilizationEra.TRIBAL);
+var accessible = techTree.getAccessibleTechs(discoveredTechs, currentEra);
+```
+
+## ✨ Implementation Highlights
+
+### Smart Decision Making
+Villagers make decisions using:
+- Current personality traits (influence default behaviors)
+- Needs with dynamic priority calculation
+- Memory of past experiences
+- Environmental threat assessment
+
+### Dual Memory System
+- **Short-term** (2 hours): Recent events, current goals
+- **Long-term** (24 hours): Historical knowledge, permanent learning
+
+### Era-Based Technology
+- Prevents technology chaos (locked to current era)
+- Creates progression milestones
+- Encourages civilization growth arcs
+
+### Religious Schism Mechanics
+- Factions form if deity neglected
+- Automatically recovering followers
+- Adds narrative depth and consequences
+
+## 📊 System Integration
+
+### Memory + Personality
+Villagers remember past experiences and modify behavior based on personality:
+- High INNOVATIVE? More likely to research new techs
+- High AMBITIOUS? Pursues advancement aggressively
+- High RELIGIOUS? Spends more time in worship
+
+### Needs + Traits
+Decision making combines base needs with personality:
+- AGGRESSIVE types prefer WORKING/RESEARCHING
+- SOCIAL types seek SOCIALIZING frequently
+- RELIGIOUS types prioritize WORSHIPPING
+
+### Settlement + Era
+Each settlement progresses through eras independently:
+- Population affects era advancement requirements
+- Discovered techs spread to all settlements
+- Resource management per settlement
+
+## 🔮 Planned Features (Phase 2+)
+
+### Phase 2: Advanced Systems
+- [ ] NPC Relationships and diplomacy AI
+- [ ] Production chains and economy simulation
+- [ ] Faction system with political ideologies
+- [ ] Culture and art generation systems
+- [ ] Weather and environmental events
+
+### Phase 3: World Integration
+- [ ] Procedural settlement generation
+- [ ] Dynamic world events (disasters, migrations)
+- [ ] Inter-settlement trade routes
+- [ ] Military and warfare systems
+- [ ] Auto-generated temple architecture
+
+### Phase 4: Polish & Features
+- [ ] Custom GUIs for deity management
+- [ ] Debug visualization tools for AI decisions
+- [ ] Comprehensive configuration files
+- [ ] Mod compatibility (Trade & Market)
+- [ ] Performance optimization (chunk-based AI)
+
+## 🛠️ Technical Stack
+
+- **Language**: Java 17
+- **Framework**: Fabric Loader 1.20.1
+- **Build System**: Gradle 8.3
+- **Target**: Minecraft 1.20.1
+
+## 📐 Design Philosophy
+
+1. **Emergent Gameplay**: Systems interact to create unexpected outcomes
+2. **Player as Force**: You influence, not control - villagers are autonomous
+3. **Meaningful Choices**: Every decision affects civilization trajectory
+4. **Historical Progression**: Tech trees follow realistic historical patterns
+5. **Complexity Through Simplicity**: Deep systems from simple rules
+
+## 🎓 Learning Resources
+
+The mod demonstrates several advanced programming concepts:
+- **State Machines**: Villager behavioral states
+- **AI Decision Trees**: Priority-based decision making
+- **Memory Systems**: Time-decaying knowledge storage
+- **Event-Driven Architecture**: Efficient update patterns
+- **Data Persistence**: Settlement and civilization saving
+
+## 📝 Development Status
+
+- ✅ Core AI systems (Phase 1)
+- ✅ Religion and deity (Phase 1)
+- ✅ Civilization management (Phase 1)
+- ✅ Technology tree (Phase 1)
+- ⏳ Minecraft integration (Phase 2)
+- ⏳ GUI and visualization (Phase 3)
+
+## 📜 License
+
+MIT License - Free for educational and commercial use
+
+## 🎨 Inspiration
+
+Built combining concepts from:
+- **Civilization VI**: Era system and tech progression
+- **Crusader Kings III**: Deity and religious mechanics
+- **The Sims**: Complex need and personality systems
+- **OpenAI GPT**: Advanced AI decision making
+
+---
+
+**Welcome to the age of AI Civilization! Watch as your divine will shapes entire worlds. Your reign begins! 👑✨**

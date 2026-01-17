@@ -1,0 +1,29 @@
+## Gradle
+.gradle/
+build/
+gradle-app.setting
+!gradle-wrapper.jar
+!gradle/wrapper/gradle-wrapper.jar
+
+## IDE
+.idea/
+.vscode/
+*.iml
+*.iws
+*.ipr
+out/
+
+## Mac
+.DS_Store
+
+## Project
+run/
+.env
+*.log
+
+## Build
+bin/
+dist/
+*.jar
+*.war
+*.zip

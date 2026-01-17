@@ -1,0 +1,6 @@
+// Move core Java files to core module
+// This is where the shared systems go:
+// - villager/ (trait, need, memory, ai)
+// - civilization/ (era, settlement, manager)
+// - religion/ (deity, domain, system)
+// - technology/ (technology, tree)
